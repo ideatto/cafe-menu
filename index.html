@@ -7,12 +7,40 @@
   <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
-  <!-- 손님용 모바일 메뉴 (QR로 열기). 내용은 menu.json, 편집 창이 저장할 때마다 GitHub에 다시 올림 (src/publish.js) -->
+  <!-- 손님용 모바일 메뉴 (QR로 열기). 내용은 menu.json, 편집 창이 저장할 때마다 GitHub에 다시 올림 (src/publish.js). 모양은 편집 창 모바일 탭 -->
+  <img id="cover" alt="" hidden>
+  <div id="notice" role="note" hidden></div>
   <header id="top">
     <h1><img id="logo" alt="" hidden><span id="shop">메뉴</span></h1>
-    <nav id="tabs" aria-label="카테고리"></nav>
+    <div id="info" hidden></div>
   </header>
+  <nav id="tabs" aria-label="카테고리"></nav>
   <main id="list" aria-live="polite"><p class="empty">메뉴를 불러오는 중…</p></main>
+  <!-- 주문 전 메모: 메뉴마다 +로 개수를 적어 두고(옵션이 있으면 고르는 창) 아래 막대에서 모아 봄 (이 휴대폰에만 저장) -->
+  <div id="memo-bar" hidden><button type="button" id="memo-open"></button></div>
+  <div id="memo" class="sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="memo-title" hidden>
+    <div class="sheet">
+      <h2 id="memo-title">주문 메모</h2>
+      <ul id="memo-list"></ul>
+      <p id="memo-total"></p>
+      <div class="actions">
+        <button type="button" id="memo-clear">모두 지우기</button>
+        <button type="button" id="memo-share">공유하기</button>
+        <button type="button" id="memo-close" class="primary">닫기</button>
+      </div>
+    </div>
+  </div>
+  <div id="picker" class="sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+    <div class="sheet">
+      <h2 id="picker-title"></h2>
+      <div id="picker-groups"></div>
+      <div class="qty"><button type="button" id="picker-minus" aria-label="하나 빼기">−</button><span id="picker-qty">1</span><button type="button" id="picker-plus" aria-label="하나 더하기">+</button></div>
+      <div class="actions">
+        <button type="button" id="picker-close">닫기</button>
+        <button type="button" id="picker-add" class="primary">담기</button>
+      </div>
+    </div>
+  </div>
   <script src="mobile.js"></script>
 </body>
 </html>
